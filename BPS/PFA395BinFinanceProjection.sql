@@ -67,7 +67,7 @@ select
     user_id,
     ith_advance_taken
 from ANALYTIC_DB.DBT_marts.disbursements
-qualify row_number() over (partition by user_id order by disbursement_ts_pst desc) = 1  -- earliest pv ts
+qualify row_number() over (partition by user_id order by disbursement_ts_pst desc) = 1  -- get total number of advances taken using the latest adv taken 
 )select 
     base.*,
    ull.last_app_login,
